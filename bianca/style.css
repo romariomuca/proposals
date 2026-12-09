@@ -169,7 +169,9 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute);text-align:center}
 
 /* ---------- shop ---------- */
 .shead{padding:30px 0 0}
-.cats .big{font:300 clamp(40px,6.4vw,108px)/1.02 "Inter Tight",sans-serif;letter-spacing:-.05em;margin:0}
+.cats{container-type:inline-size}
+.cats .big{font:300 clamp(30px,5.4cqi,96px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.05em;margin:0;white-space:nowrap}
+@media(max-width:600px){.cats .big{white-space:normal;font-size:clamp(26px,7.4vw,44px)}}
 .cats button{all:unset;cursor:pointer;color:#c4c0b9;transition:color .3s}
 .cats button:hover{color:var(--lil2)}
 .cats button[aria-selected=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--lil);text-decoration-thickness:.05em;text-underline-offset:.1em}
