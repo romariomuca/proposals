@@ -18,27 +18,37 @@
   </header>
 
   <section class="shead">
-    <h1>sh<span class="t"><img src="../img/b_sea.png" alt=""></span>p</h1>
-    <p class="intro">cose che ho fatto io, per voi. alcune si scaricano, una si prenota, altre si indossano. tutte e tre le cose le ho sbagliate almeno una volta prima di farle bene.</p>
-    <div class="cats" id="cats">
-      <p class="k"><span>cosa cerchi<sup>(clicca)</sup></span><span>pagamento sicuro, niente account</span></p>
-      <p class="big"><button type="button" data-c="guide" aria-pressed="false">guide di viaggio</button>,<span class="t"><img src="../img/b_whale.png" alt=""></span>
-      <button type="button" data-c="consulenze" aria-pressed="false">consulenze</button>,<span class="t"><img src="../img/b_girl.png" alt=""></span>
-      <button type="button" data-c="oggettini" aria-pressed="false">oggettini</button><span class="t"><img src="../img/b_creature.png" alt=""></span>
-      <button type="button" class="all" aria-pressed="false">o tutto quanto.</button></p>
+    <div class="cats" id="cats" role="tablist" aria-label="cosa vuoi comprare">
+      <p class="big"><button type="button" role="tab" data-c="guide" aria-selected="true">guide di viaggio</button>,<span class="t"><img src="../img/b_whale.png" alt=""></span>
+      <button type="button" role="tab" data-c="consulenze" aria-selected="false">consulenze</button><span class="t"><img src="../img/b_girl.png" alt=""></span>
+      <span class="amp">o</span> <button type="button" role="tab" data-c="oggettini" aria-selected="false">oggettini</button><span class="t"><img src="../img/b_creature.png" alt=""></span></p>
+      <p class="hint">cose che ho fatto io, per voi. scegline una.</p>
     </div>
   </section>
 
-  <section>
-    <div class="grid" id="grid"></div>
-    <p class="sample">prodotti e prezzi di esempio</p>
+  <section class="panel" id="p-guide" role="tabpanel">
+    <p class="how">paghi, e ti arriva subito per mail il link alla mappa google e alla pagina notion. sono tue, si aggiornano quando le aggiorno io.</p>
+    <div class="grid" data-grid="guide"></div>
   </section>
 
-  <section class="how" aria-label="come funziona">
-    <div><p class="k">guide di viaggio</p><p>paghi, e ti arriva subito per mail il link alla mappa google e alla pagina notion. sono tue, si aggiornano quando le aggiorno io.</p></div>
-    <div><p class="k">consulenze</p><p>scegli giorno e ora sul mio calendario, paghi lì, e ci vediamo in videocall. se devi spostare, si sposta.</p></div>
-    <div><p class="k">oggettini</p><p>vengono stampati solo quando li ordini, niente magazzino né sprechi. arrivano a casa in una o due settimane.</p></div>
+  <section class="panel" id="p-consulenze" role="tabpanel" hidden>
+    <div class="book">
+      <div class="bl-l">
+        <h2>prenota una call con me.</h2>
+        <p>itinerari, budget, paure, contenuti, brand. scegli tu cosa ti serve: su calendly trovi tutti i tipi di consulenza, scegli giorno e ora e paghi lì.</p>
+        <a class="cta" id="calendly" href="https://calendly.com/" target="_blank" rel="noopener">scegli giorno e ora su calendly</a>
+        <small>videocall · se devi spostare, si sposta</small>
+      </div>
+      <ul class="types" data-types></ul>
+    </div>
   </section>
+
+  <section class="panel" id="p-oggettini" role="tabpanel" hidden>
+    <p class="how">vengono stampati solo quando li ordini, niente magazzino né sprechi. arrivano a casa in una o due settimane.</p>
+    <div class="grid" data-grid="oggettini"></div>
+  </section>
+
+  <p class="sample">prodotti, prezzi e link di esempio</p>
 
   <section class="band money" id="money">
     <p class="k2">money:</p>

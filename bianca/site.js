@@ -29,13 +29,15 @@ const B=[
 ];
 
 /* ===== shop: prodotti e prezzi DI ESEMPIO, da sostituire =====
-   u: link di pagamento (shopify buy button / stripe / cal.com). vuoto = "in arrivo" */
+   u: link di pagamento (shopify buy button / stripe). vuoto = "in arrivo"
+   consulenze: si prenotano tutte su calendly, link nel bottone #calendly in shop/index.html */
 const S=[
  {cat:'guide',t:"il sud-est asiatico senza voli",d:'mappa google + pagina notion: tratte, bus notturni, treni, traghetti e dove dormire.',p:'15 €',img:'c_ig2.jpg',cta:'compra',u:''},
  {cat:'guide',t:'immergersi in thailandia spendendo poco',d:'i diving dove mi sono fidata, quanto costa davvero, cosa portarsi.',p:'9 €',img:'c_ig3.jpg',cta:'compra',u:''},
  {cat:'guide',t:'bangkok da sola',d:'la mappa dei posti che ho amato, e di quelli da evitare.',p:'7 €',img:'c_ig5.jpg',cta:'compra',u:''},
- {cat:'consulenze',t:'30 minuti per partire',d:'videocall: itinerario, budget, paure. ne usciamo con un piano.',p:'40 €',img:'c_yt4.jpg',cta:'prenota',u:''},
- {cat:'consulenze',t:"un'ora per fare la creator",d:'videocall su contenuti, brand e prezzi. ti dico quello che avrei voluto sapere io.',p:'80 €',img:'c_yt2.jpg',cta:'prenota',u:''},
+ {cat:'consulenze',t:'30 minuti per partire',dur:'30 min',d:'itinerario, budget, paure. ne usciamo con un piano.',p:'40 €'},
+ {cat:'consulenze',t:"un'ora per fare la creator",dur:'60 min',d:'contenuti, brand e prezzi. ti dico quello che avrei voluto sapere io.',p:'80 €'},
+ {cat:'consulenze',t:'lavorare da remoto in asia',dur:'45 min',d:'visti, sim, coworking, dove si vive bene con un portatile.',p:'60 €'},
  {cat:'oggettini',t:'t-shirt "accetto facilmente di sbagliare"',d:'cotone bio, stampa piccola sul cuore. la frase è grande uguale.',p:'30 €',img:'veil.png',fit:'obj',tone:'#e4dcf3',cta:'compra',u:''},
  {cat:'oggettini',t:'tote sirena-albero',d:'per portarsi dietro libri, frutta e scelte sbagliate.',p:'20 €',img:'logo.png',fit:'obj',tone:'#f6f5f2',cta:'compra',u:''},
  {cat:'oggettini',t:'sticker pack',d:'sei adesivi dal mio banner. attaccateli dove vi pare.',p:'6 €',img:'b_unicorn.png',fit:'obj',tone:'#f3e6ef',cta:'compra',u:''}
@@ -78,25 +80,26 @@ if(bl){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)apply(null)});
 }
 
-/* shop */
-const grid=document.getElementById('grid');
-if(grid){
-  grid.innerHTML=S.map(s=>`<article class="card" data-c="${s.cat}">
-    <div class="pic" style="--tone:${s.tone||'#e4e1db'}"><img class="${s.fit||''}" src="${base}img/${esc(s.img)}" alt="" loading="lazy"><span class="tag">${CN[s.cat]}</span></div>
+/* shop: tre schede, una alla volta */
+const cats=document.getElementById('cats');
+if(cats){
+  const card=s=>`<article class="card">
+    <div class="pic" style="--tone:${s.tone||'#e4e1db'}"><img class="${s.fit||''}" src="${base}img/${esc(s.img)}" alt="" loading="lazy"></div>
     <h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>
-    <div class="row"><span class="price">${esc(s.p)}</span>${s.u?`<a class="buy" href="${esc(s.u)}" target="_blank" rel="noopener">${s.cta} →</a>`:`<span class="buy off">in arrivo</span>`}</div>
-  </article>`).join('');
-  const cats=document.getElementById('cats');
-  cats.querySelectorAll('button[data-c]').forEach(b=>{const s=document.createElement('sup');s.textContent='('+S.filter(x=>x.cat===b.dataset.c).length+')';b.append(s)});
-  let cur=null;
-  const apply=c=>{
-    cur=c||null;
-    document.body.classList.toggle('sf',!!cur);
-    grid.querySelectorAll('.card').forEach(k=>k.classList.toggle('on',!!cur&&k.dataset.c===cur));
-    cats.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!!cur&&b.dataset.c===cur)));
+    <div class="row"><span class="price">${esc(s.p)}</span>${s.u?`<a class="buy" href="${esc(s.u)}" target="_blank" rel="noopener">${s.cta}</a>`:`<span class="buy off">in arrivo</span>`}</div>
+  </article>`;
+  document.querySelectorAll('[data-grid]').forEach(g=>{g.innerHTML=S.filter(x=>x.cat===g.dataset.grid).map(card).join('')});
+  const ty=document.querySelector('[data-types]');
+  if(ty)ty.innerHTML=S.filter(x=>x.cat==='consulenze').map(s=>`<li><span class="tn">${esc(s.t)}</span><span class="tm">${esc(s.dur)} · ${esc(s.p)}</span><span class="td">${esc(s.d)}</span></li>`).join('');
+  const show=c=>{
+    if(!CN[c])c='guide';
+    cats.querySelectorAll('button[data-c]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.c===c)));
+    document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='p-'+c);
+    try{history.replaceState(null,'','#'+c)}catch(_){}
   };
-  cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c||null;apply(cur===c?null:c)});
-  const h=location.hash.slice(1);if(CN[h])apply(h);
+  cats.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)show(b.dataset.c)});
+  cats.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...cats.querySelectorAll('button[data-c]')];const i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();show(n.dataset.c)});
+  show(location.hash.slice(1));
 }
 
 /* copia mail */
