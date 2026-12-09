@@ -83,8 +83,12 @@ if(bl){
 /* shop: tre schede, una alla volta */
 const cats=document.getElementById('cats');
 if(cats){
+  let vol=0;
+  const cover=s=>s.cat==='guide'
+    ? `<div class="bk"><div class="pages" aria-hidden="true"><span>mappa · tratte · dove dormire · cosa evitare</span></div><div class="cover"><img src="${base}img/${esc(s.img)}" alt="" loading="lazy"><span class="band"><em>le guide di bianca</em><b>vol. ${++vol}</b></span></div></div>`
+    : `<div class="pic" style="--tone:${s.tone||'#e4e1db'}"><img class="${s.fit||''}" src="${base}img/${esc(s.img)}" alt="" loading="lazy"></div>`;
   const card=s=>`<article class="card">
-    <div class="pic" style="--tone:${s.tone||'#e4e1db'}"><img class="${s.fit||''}" src="${base}img/${esc(s.img)}" alt="" loading="lazy"></div>
+    ${cover(s)}
     <h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>
     <div class="row"><span class="price">${esc(s.p)}</span>${s.u?`<a class="buy" href="${esc(s.u)}" target="_blank" rel="noopener">${s.cta}</a>`:`<span class="buy off">in arrivo</span>`}</div>
   </article>`;
