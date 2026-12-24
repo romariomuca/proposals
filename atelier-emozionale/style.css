@@ -1,5 +1,5 @@
 @font-face{font-family:Serif4;src:url(fonts/source-serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
-@font-face{font-family:Alex;src:url(fonts/alex-brush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pinyon;src:url(fonts/pinyon-script.woff2) format("woff2");font-display:swap}
 /* --crema e --cipria sono carta liscia, --foil e --gold i metalli del logo */
 :root{--crema:#fffaf5;--cipria:#f8d9d5;--corallo:#b4483f;--rame:#a44d32;--vino:#1c1413;--kraft:#f8d9d5;
 --foil:linear-gradient(115deg,#b3593b,#eba585 18%,#fbdcc9 30%,#cf7a59 42%,#a95034 60%,#eeae90 76%,#d58464 86%,#a44d32);
@@ -8,9 +8,9 @@
 html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
 body{color:var(--vino);font:400 18px/1.5 Serif4,Georgia,serif;background:var(--crema);overflow-x:hidden}
 section,footer,.top{background-color:var(--crema)}
-h1,h2,.slogan{font-family:Alex,cursive;font-weight:400;line-height:1.02;letter-spacing:0;-webkit-text-stroke:.012em currentColor;text-wrap:balance}
+h1,h2,.slogan{font-family:Pinyon,cursive;font-weight:400;line-height:1.02;letter-spacing:0;-webkit-text-stroke:.008em currentColor;text-wrap:balance}
 h3{font-weight:700;letter-spacing:-.005em;text-wrap:balance}
-h2{font-size:clamp(52px,6.6vw,100px)}h3{font-size:clamp(21px,1.7vw,25px);line-height:1.1}
+h2{font-size:clamp(54px,6.9vw,104px);line-height:1.1}h3{font-size:clamp(21px,1.7vw,25px);line-height:1.1}
 p{text-wrap:pretty}img{display:block;max-width:100%;height:auto}ul,ol{list-style:none;padding:0}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--corallo);outline-offset:3px}
@@ -23,7 +23,7 @@ a{color:inherit;text-underline-offset:.2em}
 .mini{font-size:16px}
 
 .top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px var(--pad)}
-.brand{display:flex;align-items:center;gap:12px;font:400 32px/1 Alex,cursive;text-decoration:none}.brand img{width:64px}
+.brand{display:flex;align-items:center;gap:12px;font:400 32px/1 Pinyon,cursive;text-decoration:none}.brand img{width:64px}
 .top nav{display:flex;align-items:center;gap:clamp(14px,2vw,32px)}
 .top nav a:not(.btn){text-decoration:none;padding:10px 0}.top nav a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:2px}
 .menu{display:none}
@@ -31,12 +31,12 @@ a{color:inherit;text-underline-offset:.2em}
 .hero{position:relative;overflow:hidden}
 .art{width:100%;height:clamp(560px,calc(100svh - 80px),900px);object-fit:cover;object-position:72% 60%}
 .hero-card{position:absolute;left:var(--pad);bottom:clamp(28px,5vh,64px);width:min(560px,46vw);padding:clamp(34px,3.6vw,56px);background:url(img/nota.webp) center/100% 100% no-repeat}
-h1{font-size:clamp(54px,5.4vw,80px);line-height:.98}
-.hero-card p{margin:16px 0 22px}
+h1{font-size:clamp(52px,5.2vw,77px);line-height:1.17}
+.hero-card p{margin:20px 0 22px}
 
 .chi{overflow-x:clip;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,100px);align-items:center;padding:var(--sp) var(--pad)}
 .chi p{margin-top:20px;max-width:52ch;font-size:clamp(18px,1.45vw,21px)}
-.chi .firma{font:400 50px/1 Alex,cursive;color:var(--rame)}
+.chi .firma{font:400 50px/1 Pinyon,cursive;color:var(--rame)}
 
 .ritratto{position:relative;max-width:580px;padding:8.5% 8.5% 9%;background:url(img/nota.webp) center/100% 100% no-repeat;transform:rotate(-2deg)}
 .ritratto::before{content:"";position:absolute;z-index:1;top:-6px;left:36%;width:150px;height:50px;background:url(img/tape.webp) center/100% 100%}
