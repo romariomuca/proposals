@@ -73,7 +73,7 @@ figure:nth-child(3n+2)::before{left:52%;transform:rotate(5deg)}
 figcaption{margin-top:14px}figcaption strong{display:block;font-size:21px}
 
 .voci{background-color:var(--vino);color:#fff1ea;padding:calc(var(--sp)*.8) var(--pad) var(--sp)}.voci::before{background-image:url(img/e-vino.webp)}
-.voci h2{display:inline-block;padding:0 .2em .16em 0;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0}
+.voci h2,.slogan{display:inline-block;padding:0 .2em .16em 0;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0}
 .voci ul{display:grid;grid-template-columns:1.15fr 1fr 1.1fr;gap:26px;margin:clamp(28px,4vw,56px) 0 24px;align-items:start}
 .voci li{color:var(--vino);padding:44px 38px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:url(img/nota.webp) center/100% 100% no-repeat}
 .voci li:nth-child(2){margin-top:34px;background-image:url(img/p-cipria.webp)}.voci li:nth-child(3){background-image:url(img/p-oro.webp)}
@@ -94,7 +94,7 @@ label{display:grid;gap:6px;font-weight:700}.due{display:grid;grid-template-colum
 input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--vino);border-radius:4px; 4px 9px;background:#fffdfb;color:inherit;font:400 18px/1.4 Serif4,Georgia,serif}
 textarea{resize:vertical}::placeholder{color:#75605c;opacity:1}
 
-footer{background-color:var(--kraft);padding:calc(var(--sp)*.6) var(--pad) 40px}footer::before{background-image:url(img/e-kraft.webp)}
+footer{background-color:var(--vino);color:#fffaf5;padding:calc(var(--sp)*.6) var(--pad) 40px}footer::before{background-image:url(img/e-vino.webp)}
 .slogan{font-size:clamp(44px,5.6vw,84px);max-width:18ch}
 footer .chiusa{display:flex;justify-content:space-between;align-items:center;gap:32px;margin:0}.chiusa img{width:clamp(130px,16vw,230px)}
 footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;align-items:end;margin-top:44px}
