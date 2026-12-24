@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AM Atelier Emozionale | Lettering e grafica su misura</title>
+<meta name="description" content="Lettering e grafica disegnati su misura, per te o per qualcuno a cui vuoi bene. Niente cataloghi: si parte da un nome e da quello che mi racconti.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6cfc9">
+<meta property="og:title" content="AM Atelier Emozionale">
+<meta property="og:description" content="Scrivi il nome di chi ami. Da lì comincio io.">
+<meta property="og:image" content="https://proposal-atelier-emozionale.vercel.app/img/og.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="top">
+  <a class="brand" href="#main"><img src="img/logo.png" width="60" height="60" alt=""><span>Atelier Emozionale</span></a>
+  <nav aria-label="Principale">
+    <a class="hide-s" href="#come">Come nasce</a>
+    <a class="hide-s" href="https://www.instagram.com/m_atelieremozionale/">Instagram</a>
+    <a href="#lettera">Raccontami</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-head">
+    <h1>Scrivi il nome di chi ami.</h1>
+    <p>Da lì comincio io. Lettering e grafica disegnati su misura, per te o per qualcuno a cui vuoi bene.</p>
+  </div>
+  <div class="sheet"><svg id="name" role="img"></svg></div>
+  <div class="bar">
+    <label class="field"><span>Il nome</span>
+      <input id="nome" type="text" maxlength="18" value="Nonna Rosa" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
+    <fieldset><legend>Il tratto</legend>
+      <label><input type="radio" name="tratto" value="vibes" checked><span>Morbido</span></label>
+      <label><input type="radio" name="tratto" value="pinyon"><span>Elegante</span></label>
+      <label><input type="radio" name="tratto" value="yellow"><span>Deciso</span></label>
+    </fieldset>
+    <fieldset><legend>Il colore</legend>
+      <label><input type="radio" name="colore" value="vino" checked><span>Inchiostro</span></label>
+      <label><input type="radio" name="colore" value="rame"><span>Rame</span></label>
+      <label><input type="radio" name="colore" value="corallo"><span>Rosa</span></label>
+    </fieldset>
+    <a class="btn" id="vero" href="https://wa.me/393534529339">Voglio quello vero</a>
+  </div>
+  <p class="nota">Questa è un'anteprima fatta con un font. Quello vero lo disegno io, da zero.</p>
+</section>
+
+<section class="catalogo">
+  <h2><span class="no">Niente <span class="barrato">cataloghi<svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 38C60 20 128 24 190 28S330 34 396 14"/></svg></span>, ma</span>
+  <svg id="fantasia" role="img" aria-label="fantasia"></svg></h2>
+  <div class="testo">
+    <p>Se cerchi il modello 12 in tre colori, te lo dico subito: non ce l'ho.</p>
+    <p>Qui si parte da una persona. Da come la chiami quando siete soli, dalla frase che ripete sempre, da quella cosa che fa ridere solo voi due. Io ci metto le lettere, la grafica e la testa.</p>
+    <p>Alla fine esiste una cosa sola, ed è sua.</p>
+  </div>
+</section>
+
+<section class="come" id="come">
+  <h2>Come nasce <span id="nome2">Nonna Rosa</span></h2>
+  <ol>
+    <li><div><h3>Mi racconti</h3><p>Chi è, che cosa festeggia, che cosa vorresti dirle e non trovi il modo. Anche in disordine, anche con un vocale.</p></div><svg data-stage="0" aria-hidden="true"></svg></li>
+    <li><div><h3>Schizzo</h3><p>Provo le lettere, le sposto, ne butto via parecchie. Qui sbagliare non costa niente.</p></div><svg data-stage="1" aria-hidden="true"></svg></li>
+    <li><div><h3>Passo il tratto</h3><p>Tengo la versione giusta e la pulisco, curva per curva. La guardi anche tu e mi dici se è lei.</p></div><svg data-stage="2" aria-hidden="true"></svg></li>
+    <li><div><h3>Prende colore</h3><p>Da qui in poi non è più un nome scritto bene. È il suo.</p></div><svg data-stage="3" aria-hidden="true"></svg></li>
+  </ol>
+</section>
+
+<section class="lettera" id="lettera">
+  <div class="inizi">
+    <h2>Può cominciare così</h2>
+    <ul>
+      <li><button type="button" data-o="una nascita">È nata.</button></li>
+      <li><button type="button" data-o="un matrimonio">Hanno detto sì.</button></li>
+      <li><button type="button" data-o="un compleanno importante">Ne fa ottanta.</button></li>
+      <li><button type="button" data-o="la pensione">Va in pensione.</button></li>
+      <li><button type="button" data-o="una partenza">Si trasferisce lontano.</button></li>
+      <li><button type="button" data-o="nessuna, solo perché sì">Così, senza motivo.</button></li>
+    </ul>
+  </div>
+  <form id="form" class="carta">
+    <p class="istr">Tocca le parti sottolineate e scrivi. Quello che non sai, lascialo vuoto.</p>
+    <p class="riga">Ciao! Vorrei qualcosa di unico per <span class="b" data-k="chi" role="textbox" tabindex="0" contenteditable="true" aria-label="Per chi è" data-ph="mia nonna"></span>.
+    L'occasione è <span class="b" data-k="occ" role="textbox" tabindex="0" contenteditable="true" aria-label="Occasione" data-ph="un compleanno importante"></span>.
+    Se ci penso, mi viene in mente <span class="b" data-k="mente" role="textbox" tabindex="0" contenteditable="true" aria-label="Che cosa ti viene in mente" data-ph="il caffè delle quattro, sempre in due"></span>.
+    Mi servirebbe per <span class="b" data-k="quando" role="textbox" tabindex="0" contenteditable="true" aria-label="Per quando ti serve" data-ph="metà marzo"></span>.</p>
+    <p class="riga firma">Firmato, <span class="b" data-k="firma" role="textbox" tabindex="0" contenteditable="true" aria-label="Il tuo nome" data-ph="il tuo nome"></span></p>
+    <div class="azioni">
+      <a class="btn" id="wa" href="https://wa.me/393534529339">Mandamela su WhatsApp</a>
+      <a class="link" id="mail" href="mailto:m.arena@live.com">Preferisco la mail</a>
+    </div>
+    <p class="istr">Si apre il messaggio già scritto. Lo rileggi e lo invii tu.</p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <a class="ig" href="https://www.instagram.com/m_atelieremozionale/">I lavori finiti stanno su Instagram <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M1 13c10-3 22-3 36-1M27 3c3 4 6 7 11 9-5 1-9 4-12 9"/></svg></a>
+  <div class="contatti">
+    <p>AM Atelier Emozionale<br>Graphic design e lettering</p>
+    <p><a href="https://wa.me/393534529339">353 452 9339</a><br><a href="mailto:m.arena@live.com">m.arena@live.com</a></p>
+    <p class="cred">Proposta di sito di <a href="https://portfolio-product-designer.vercel.app">Romario Muca</a>.<br>Non è ancora il sito ufficiale.</p>
+  </div>
+</footer>
+<script src="opentype.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
